@@ -16,12 +16,12 @@ SOURCE_DEFS = [
     {"name":"SBB Kamu İlanları","url":"https://kamuilan.sbb.gov.tr/","kind":"generic"},
     {"name":"Kariyer Kapısı","url":"https://kariyerkapisi.gov.tr/ilanlar","kind":"generic"},
     {"name":"İŞKUR Açık İş İlanları","url":"https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx","kind":"generic"},
-    {"name":"ÖSYM Duyurular","url":"https://www.osym.gov.tr/TR, announces.html","kind":"generic"},
+    {"name":"ÖSYM Duyurular","url":"https://www.osym.gov.tr/TR,8797/duyurular.html","kind":"generic"},
     {"name":"Polis Akademisi","url":"https://pa.edu.tr/duyurular","kind":"generic"},
     {"name":"Jandarma Personel Temin","url":"https://personeltemin.jandarma.gov.tr/","kind":"generic"},
     {"name":"MSB Personel Temin","url":"https://personeltemin.msb.gov.tr/","kind":"generic"},
     {"name":"CTE Duyurular","url":"https://cte.adalet.gov.tr/Home/SayfaDetay/duyurular","kind":"generic"},
-    {"name":"Yerel Yönetimler Genel Müdürlüğü","url":"https://yerelyonetimler.csb.gov.tr/duyurular-i- toplu","kind":"generic"},
+    {"name":"Yerel Yönetimler Genel Müdürlüğü","url":"https://yerelyonetimler.csb.gov.tr/","kind":"generic"},
     {"name":"Resmî Gazete İlanlar","url":"https://www.resmigazete.gov.tr/ilanlar","kind":"generic"},
 ]
 SOURCES = [(f"https://www.ilan.gov.tr/ilan/kategori/44/kamu-personel-alim-ve-sinavlari?Rumeli=&currentPage={page}", f"İlan.gov.tr (sayfa {page + 1})") for page in range(0, 10)]
