@@ -10,6 +10,19 @@ from bs4 import BeautifulSoup
 # Primary public recruitment notice portal. Listings are linked back to their
 # original notice page; the portal is not treated as the hiring authority.
 SOURCES = [(f"https://www.ilan.gov.tr/ilan/kategori/44/kamu-personel-alim-ve-sinavlari?Rumeli=&currentPage={page}", f"ilan.gov.tr - Kamu personel alım ve sınavları (sayfa {page + 1})") for page in range(0, 10)]
+SOURCE_REGISTRY = [
+    {"name": "Cumhurbaşkanlığı Strateji ve Bütçe Başkanlığı Kamu İlanları", "url": "https://kamuilan.sbb.gov.tr/", "group": "KPSS ve kurum alımları"},
+    {"name": "İlan.gov.tr kamu personel alımları", "url": "https://www.ilan.gov.tr/ilan/kategori/44/kamu-personel-alim-ve-sinavlari", "group": "KPSS ve kurum alımları"},
+    {"name": "Kariyer Kapısı Kamu İşe Alım", "url": "https://isealimkariyerkapisi.cbiko.gov.tr/", "group": "Kurum ve özel şartlı alımlar"},
+    {"name": "ÖSYM", "url": "https://www.osym.gov.tr/", "group": "KPSS merkezi yerleştirme"},
+    {"name": "İŞKUR", "url": "https://www.iskur.gov.tr/", "group": "Kamu işçisi"},
+    {"name": "Polis Akademisi", "url": "https://www.pa.edu.tr/", "group": "Polis ve bekçi"},
+    {"name": "Jandarma Personel Temin", "url": "https://personeltemin.jandarma.gov.tr/", "group": "Jandarma ve askerî alımlar"},
+    {"name": "MSB Personel Temin", "url": "https://personeltemin.msb.gov.tr/", "group": "Askerî personel"},
+    {"name": "Ceza ve Tevkifevleri Genel Müdürlüğü", "url": "https://cte.adalet.gov.tr/", "group": "İnfaz koruma ve adalet"},
+    {"name": "Yerel Yönetimler Genel Müdürlüğü", "url": "https://yerelyonetimler.csb.gov.tr/", "group": "Belediye kadroları"},
+    {"name": "Resmî Gazete", "url": "https://www.resmigazete.gov.tr/", "group": "Resmî duyurular"},
+]
 HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; KamuIlanlariAsistani/1.0; public listing index)"}
 SESSION = requests.Session()
 SESSION.headers.update(HEADERS)
@@ -241,9 +254,28 @@ def add_known_osym_notices(out):
     })
 
 
+def check_source_registry():
+    results = []
+    for source in SOURCE_REGISTRY:
+        item = dict(source)
+        try:
+            response = SESSION.get(source["url"], timeout=20, allow_redirects=True)
+            item["httpStatus"] = response.status_code
+            item["reachable"] = response.ok
+            item["checkedAt"] = datetime.now(timezone.utc).isoformat()
+        except Exception as exc:
+            item["httpStatus"] = None
+            item["reachable"] = False
+            item["error"] = str(exc)[:240]
+            item["checkedAt"] = datetime.now(timezone.utc).isoformat()
+        results.append(item)
+    return results
+
+
 def main():
     out, seen = [], set()
     errors = []
+    source_status = check_source_registry()
     add_known_osym_notices(out)
     for page, label in SOURCES:
         try:
@@ -273,6 +305,8 @@ def main():
     payload = {
         "updatedAt": datetime.now(timezone.utc).isoformat(),
         "sourcePages": [page for page, _ in SOURCES],
+        "sourceRegistry": source_status,
+        "sourceCheckSummary": {"checked": len(source_status), "reachable": sum(1 for x in source_status if x.get("reachable"))},
         "count": len(out),
         "jobs": out,
         "coverageNote": "Bu akış ilan.gov.tr kamu personel alım kategorisinden derlenir. Bütün kurumların tüm ilanlarını kapsadığı garanti edilmez; başvuru şartları ve başvuru adresi kurumun resmî metninden doğrulanmalıdır.",
