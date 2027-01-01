@@ -135,7 +135,7 @@ def collect_links(page, soup):
 
 
 def scrape_detail(url, fallback_title):
-    response = SESSION.get(url, timeout=30)
+    response = SESSION.get(url, timeout=12)
     response.raise_for_status()
     soup = BeautifulSoup(response.text, "html.parser")
     title = clean(soup.find("h1")) or fallback_title
@@ -185,7 +185,7 @@ def scrape_detail(url, fallback_title):
 
 def collect_generic_source(source):
     """Best-effort public HTML extraction; never bypasses authentication."""
-    response = SESSION.get(source["url"], timeout=25, allow_redirects=True)
+    response = SESSION.get(source["url"], timeout=12, allow_redirects=True)
     response.raise_for_status()
     soup = BeautifulSoup(response.text, "html.parser")
     found = {}
@@ -208,7 +208,7 @@ def collect_generic_source(source):
 
 
 def scrape_generic_detail(url, fallback_title, source_name):
-    response = SESSION.get(url, timeout=25, allow_redirects=True)
+    response = SESSION.get(url, timeout=12, allow_redirects=True)
     response.raise_for_status()
     soup = BeautifulSoup(response.text, "html.parser")
     title = clean(soup.find("h1")) or clean(soup.title) or fallback_title
@@ -407,9 +407,11 @@ def main():
     add_gibtu_technical_notice(out)
 
     # The primary portal has paginated detail pages.
+    detail_budget = 60
+    detail_attempts = 0
     for page, label in SOURCES:
         try:
-            response = SESSION.get(page, timeout=30)
+            response = SESSION.get(page, timeout=12)
             response.raise_for_status()
             soup = BeautifulSoup(response.text, "html.parser")
             links = list(collect_links(page, soup))
@@ -417,7 +419,11 @@ def main():
             for url, title in links:
                 if url in seen:
                     continue
+                if detail_attempts >= detail_budget:
+                    print("Detail page budget reached; remaining links deferred to next scheduled run")
+                    break
                 seen.add(url)
+                detail_attempts += 1
                 try:
                     item = scrape_detail(url, title)
                     if not item["deadline"] or item["deadline"] >= TODAY.isoformat():
@@ -434,14 +440,14 @@ def main():
         status = {"name": source["name"], "url": source["url"], "kind": source["kind"]}
         try:
             if source["kind"] == "ilan":
-                response = SESSION.get(source["url"], timeout=25)
+                response = SESSION.get(source["url"], timeout=12)
                 response.raise_for_status()
                 status.update({"httpStatus": response.status_code, "reachable": True, "extraction": "detail-pages"})
                 status["discovered"] = len(seen)
             else:
                 links, http_status = collect_generic_source(source)
                 status.update({"httpStatus": http_status, "reachable": True, "extraction": "html-links", "discovered": len(links)})
-                for url, title in links:
+                for url, title in links[:5]:
                     if url in seen:
                         continue
                     seen.add(url)
