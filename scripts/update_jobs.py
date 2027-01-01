@@ -254,6 +254,42 @@ def add_known_osym_notices(out):
     })
 
 
+
+def add_gibtu_technical_notice(out):
+    """Verified official 31 Dec 2026 GIBTU KPSS(B) recruitment notice."""
+    notice = "https://www.ilan.gov.tr/ilan/2345778/kamu-akademik-personel-kamu-personel-alim-ve-sinavlari-gaziantep-islam-bilim-ve-teknoloji-universitesi-rektorlugu"
+    university = "Gaziantep İslam Bilim ve Teknoloji Üniversitesi"
+    deadline = "2027-01-14"
+    now = datetime.now(timezone.utc).isoformat()
+    rows = [
+        {
+            "job": "Makine Mühendisi (1 kadro)", "agency": university, "city": "Gaziantep",
+            "category": "teknik", "track": "kpss", "otherCategory": "diger", "type": "KPSS P3",
+            "cutoff": "", "deadline": deadline, "url": notice, "sourceUrl": notice,
+            "requirement": "Erkek aday; Makine Mühendisliği lisans mezunu; 2026 KPSS P3 en az 60; başvuru bitiminde 35 yaşını bitirmemiş olmak.",
+            "details": "İlan kodu MH1. 1 kişi. Makine Mühendisliği lisans mezuniyeti zorunludur. 2026 KPSS P3 en az 60. Erkek aday ve 35 yaş şartı vardır. Başvuru 14.01.2027 saat 13.00'te sona erer.",
+            "degree": "Lisans", "source": "İlan.gov.tr / GİBTÜ resmî ilanı", "checkedAt": now,
+        },
+        {
+            "job": "Bilgisayar Programcılığı Teknikeri (1 kadro)", "agency": university, "city": "Gaziantep",
+            "category": "teknik", "track": "kpss", "otherCategory": "diger", "type": "KPSS P93",
+            "cutoff": "", "deadline": deadline, "url": notice, "sourceUrl": notice,
+            "requirement": "Erkek aday; Bilgisayar Programcılığı ön lisans mezunu; mezuniyet sonrası alanında 2 yıl deneyim (meslek kodlu SGK hizmet dökümü); 2026 KPSS P93 en az 60; 35 yaş şartı.",
+            "details": "İlan kodu TK4. 1 kişi. Bilgisayar Programcılığı ön lisans mezuniyeti ve mezuniyet sonrası alanda 2 yıl deneyim zorunludur. 2026 KPSS P93 en az 60. Erkek aday ve 35 yaş şartı vardır. Makine Teknikerliği mezuniyeti bu bölüm şartını karşılamaz. Başvuru 14.01.2027 saat 13.00'te sona erer.",
+            "degree": "Ön lisans", "source": "İlan.gov.tr / GİBTÜ resmî ilanı", "checkedAt": now,
+        },
+        {
+            "job": "İnşaat Teknolojisi Teknisyeni (1 kadro)", "agency": university, "city": "Gaziantep",
+            "category": "teknik", "track": "kpss", "otherCategory": "diger", "type": "KPSS P94",
+            "cutoff": "", "deadline": deadline, "url": notice, "sourceUrl": notice,
+            "requirement": "Erkek aday; İnşaat Teknolojisi alanı/dallarından ortaöğretim mezunu; 2026 KPSS P94 en az 60; 35 yaş şartı; vardiya olabilir.",
+            "details": "İlan kodu TN1. 1 kişi. İnşaat Teknolojisi alanı ve dallarından ortaöğretim mezuniyeti zorunludur. 2026 KPSS P94 en az 60. Erkek aday ve 35 yaş şartı vardır; vardiyalı çalışma uygulanabilir. Başvuru 14.01.2027 saat 13.00'te sona erer.",
+            "degree": "Ortaöğretim", "source": "İlan.gov.tr / GİBTÜ resmî ilanı", "checkedAt": now,
+        },
+    ]
+    if not any(x.get("sourceUrl") == notice for x in out):
+        out.extend(rows)
+
 def check_source_registry():
     results = []
     for source in SOURCE_REGISTRY:
@@ -277,6 +313,7 @@ def main():
     errors = []
     source_status = check_source_registry()
     add_known_osym_notices(out)
+    add_gibtu_technical_notice(out)
     for page, label in SOURCES:
         try:
             response = SESSION.get(page, timeout=35)
