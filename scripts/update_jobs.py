@@ -82,14 +82,18 @@ def collect_links(page, soup):
         title = clean(a)
         url = urljoin(page, a["href"].strip())
         parsed = urlparse(url)
-        if not title or parsed.netloc not in ("www.ilan.gov.tr", "ilan.gov.tr"):
+        if parsed.netloc not in ("www.ilan.gov.tr", "ilan.gov.tr"):
             continue
         path = parsed.path
-        if not path.startswith("/ilan/") or "/kategori/" in path or path.rstrip("/") == "/ilan":
+        if not path.startswith("/ilan/") or "/kategori/" in path or "/arama" in path:
             continue
-        if len(title) < 12:
+        if not title:
+            title = clean(a.parent)
+        if not title:
+            title = clean(a.find_parent(["tr", "article", "li", "div"]))
+        if len(title) < 8:
             continue
-        found[url.split("?")[0]] = title
+        found[url.split("?")[0]] = title[:220]
     return found.items()
 
 
@@ -148,7 +152,7 @@ def main():
             response.raise_for_status()
             soup = BeautifulSoup(response.text, "html.parser")
             links = list(collect_links(page, soup))
-            print(f"{label}: discovered {len(links)} notice links")
+            print(f"{label}: status={response.status_code}, anchors={len(soup.find_all(\"a\", href=True))}, discovered={len(links)}")
             for url, title in links:
                 if url in seen:
                     continue
