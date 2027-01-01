@@ -9,20 +9,25 @@ from bs4 import BeautifulSoup
 
 # Primary public recruitment notice portal. Listings are linked back to their
 # original notice page; the portal is not treated as the hiring authority.
-SOURCES = [(f"https://www.ilan.gov.tr/ilan/kategori/44/kamu-personel-alim-ve-sinavlari?Rumeli=&currentPage={page}", f"ilan.gov.tr - Kamu personel alım ve sınavları (sayfa {page + 1})") for page in range(0, 10)]
-SOURCE_REGISTRY = [
-    {"name": "Cumhurbaşkanlığı Strateji ve Bütçe Başkanlığı Kamu İlanları", "url": "https://kamuilan.sbb.gov.tr/", "group": "KPSS ve kurum alımları"},
-    {"name": "İlan.gov.tr kamu personel alımları", "url": "https://www.ilan.gov.tr/ilan/kategori/44/kamu-personel-alim-ve-sinavlari", "group": "KPSS ve kurum alımları"},
-    {"name": "Kariyer Kapısı Kamu İşe Alım", "url": "https://isealimkariyerkapisi.cbiko.gov.tr/", "group": "Kurum ve özel şartlı alımlar"},
-    {"name": "ÖSYM", "url": "https://www.osym.gov.tr/", "group": "KPSS merkezi yerleştirme"},
-    {"name": "İŞKUR", "url": "https://www.iskur.gov.tr/", "group": "Kamu işçisi"},
-    {"name": "Polis Akademisi", "url": "https://www.pa.edu.tr/", "group": "Polis ve bekçi"},
-    {"name": "Jandarma Personel Temin", "url": "https://personeltemin.jandarma.gov.tr/", "group": "Jandarma ve askerî alımlar"},
-    {"name": "MSB Personel Temin", "url": "https://personeltemin.msb.gov.tr/", "group": "Askerî personel"},
-    {"name": "Ceza ve Tevkifevleri Genel Müdürlüğü", "url": "https://cte.adalet.gov.tr/", "group": "İnfaz koruma ve adalet"},
-    {"name": "Yerel Yönetimler Genel Müdürlüğü", "url": "https://yerelyonetimler.csb.gov.tr/", "group": "Belediye kadroları"},
-    {"name": "Resmî Gazete", "url": "https://www.resmigazete.gov.tr/", "group": "Resmî duyurular"},
+# Public listing endpoints. Every source is attempted independently; successful
+# extraction is recorded separately from simple reachability.
+SOURCE_DEFS = [
+    {"name":"İlan.gov.tr","url":"https://www.ilan.gov.tr/ilan/kategori/44/kamu-personel-alim-ve-sinavlari","kind":"ilan"},
+    {"name":"SBB Kamu İlanları","url":"https://kamuilan.sbb.gov.tr/","kind":"generic"},
+    {"name":"Kariyer Kapısı","url":"https://kariyerkapisi.gov.tr/ilanlar","kind":"generic"},
+    {"name":"İŞKUR Açık İş İlanları","url":"https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx","kind":"generic"},
+    {"name":"ÖSYM Duyurular","url":"https://www.osym.gov.tr/TR, announces.html","kind":"generic"},
+    {"name":"Polis Akademisi","url":"https://pa.edu.tr/duyurular","kind":"generic"},
+    {"name":"Jandarma Personel Temin","url":"https://personeltemin.jandarma.gov.tr/","kind":"generic"},
+    {"name":"MSB Personel Temin","url":"https://personeltemin.msb.gov.tr/","kind":"generic"},
+    {"name":"CTE Duyurular","url":"https://cte.adalet.gov.tr/Home/SayfaDetay/duyurular","kind":"generic"},
+    {"name":"Yerel Yönetimler Genel Müdürlüğü","url":"https://yerelyonetimler.csb.gov.tr/duyurular-i- toplu","kind":"generic"},
+    {"name":"Resmî Gazete İlanlar","url":"https://www.resmigazete.gov.tr/ilanlar","kind":"generic"},
 ]
+SOURCES = [(f"https://www.ilan.gov.tr/ilan/kategori/44/kamu-personel-alim-ve-sinavlari?Rumeli=&currentPage={page}", f"İlan.gov.tr (sayfa {page + 1})") for page in range(0, 10)]
+SOURCE_REGISTRY = [{"name":x["name"],"url":x["url"],"group":"Kamu personel alımı","kind":x["kind"]} for x in SOURCE_DEFS]
+JOB_TERMS = ("personel alım","personel alim","memur alım","memur alim","işçi alım","isci alim","sözleşmeli","sozlesmeli","uzman erbaş","uzman erbas","polis","bekçi","bekci","zabıta","zabita","itfaiye","infaz koruma","öğretmen","ogretmen","mühendis","muhendis","tekniker","teknisyen","kadro","istihdam","başvuru","basvuru","temin ilan")
+
 HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; KamuIlanlariAsistani/1.0; public listing index)"}
 SESSION = requests.Session()
 SESSION.headers.update(HEADERS)
@@ -177,6 +182,93 @@ def scrape_detail(url, fallback_title):
     }
 
 
+
+def collect_generic_source(source):
+    """Best-effort public HTML extraction; never bypasses authentication."""
+    response = SESSION.get(source["url"], timeout=25, allow_redirects=True)
+    response.raise_for_status()
+    soup = BeautifulSoup(response.text, "html.parser")
+    found = {}
+    base_host = urlparse(source["url"]).netloc
+    for a in soup.find_all("a", href=True):
+        title = clean(a) or clean(a.parent)
+        url = urljoin(source["url"], a["href"].strip()).split("#")[0]
+        parsed = urlparse(url)
+        if parsed.scheme not in ("http", "https") or not parsed.netloc:
+            continue
+        if any(x in parsed.path.casefold() for x in ("javascript:", "/login", "/giris", "/uye", "/iletisim", "/contact")):
+            continue
+        hay = (title + " " + url).casefold()
+        if len(title) < 12 or not any(term in hay for term in JOB_TERMS):
+            continue
+        if url.rstrip("/") == source["url"].rstrip("/"):
+            continue
+        found[url] = title[:220]
+    return list(found.items()), response.status_code
+
+
+def scrape_generic_detail(url, fallback_title, source_name):
+    response = SESSION.get(url, timeout=25, allow_redirects=True)
+    response.raise_for_status()
+    soup = BeautifulSoup(response.text, "html.parser")
+    title = clean(soup.find("h1")) or clean(soup.title) or fallback_title
+    main = soup.find("main") or soup.find("article") or soup.body
+    body = clean(main)
+    if len(body) < 100:
+        body = clean(soup.body)
+    text = (title + " " + body[:2200]).casefold()
+    kpss_match = re.search(r"KPSS\\s*(P\\s*\\d+)", body, re.I)
+    kpss_type = "KPSS " + re.sub(r"\\s+", "", kpss_match.group(1)).upper() if kpss_match else "Belirtilmemiş"
+    agency = clean(soup.select_one("h2, .kurum, .agency")) or source_name
+    city = "İlan metninden kontrol edilmeli"
+    city_match = re.search(r"(?:görev yeri|çalışma yeri|il)\\s*[:：-]\\s*([A-ZÇĞİÖŞÜ][^.;]{2,60})", body, re.I)
+    if city_match:
+        city = city_match.group(1).strip()[:80]
+    return {
+        "job": title[:180], "agency": agency[:160], "city": city,
+        "category": category_for(title + " " + body[:1800]),
+        "track": track_for(title + " " + body[:1800]),
+        "otherCategory": other_category_for(title + " " + body[:1800]),
+        "type": kpss_type, "cutoff": "", "deadline": extract_deadline(body),
+        "url": url, "sourceUrl": url, "requirement": "",
+        "details": body[:3500], "degree": degree_for(body),
+        "source": source_name, "checkedAt": datetime.now(timezone.utc).isoformat(),
+    }
+
+
+def update_archive(new_items):
+    """Append newly discovered notices; retain old records as inactive history."""
+    path = "jobs_archive.json"
+    try:
+        with open(path, encoding="utf-8") as f:
+            archive = json.load(f)
+        if not isinstance(archive, list):
+            archive = []
+    except (FileNotFoundError, json.JSONDecodeError):
+        archive = []
+    by_key = {x.get("sourceUrl") or x.get("url"): x for x in archive if x.get("sourceUrl") or x.get("url")}
+    today = TODAY.isoformat()
+    for item in archive:
+        deadline = item.get("deadline") or ""
+        item["active"] = not deadline or deadline >= today
+    for item in new_items:
+        key = item.get("sourceUrl") or item.get("url")
+        if not key:
+            continue
+        prior = by_key.get(key)
+        if prior:
+            prior.update(item)
+            prior["firstSeenAt"] = prior.get("firstSeenAt") or item.get("checkedAt")
+        else:
+            item["firstSeenAt"] = item.get("checkedAt")
+            archive.append(item)
+            by_key[key] = item
+        by_key[key]["active"] = not (by_key[key].get("deadline") and by_key[key]["deadline"] < today)
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump({"updatedAt": datetime.now(timezone.utc).isoformat(), "count": len(archive), "activeCount": sum(1 for x in archive if x.get("active")), "jobs": archive}, f, ensure_ascii=False, indent=2)
+    return archive
+
+
 def add_known_osym_notices(out):
     notice_url = "https://www.osym.gov.tr/kpss-20263-saglik-bakanliginin-sozlesmeli-personel-pozisyonlarina-yerlestirme-yapmak-icin-adaylardan-tercih-alinmasi-20261230092040714"
     table_lisans = "https://dokuman.osym.gov.tr/web/2026/12/tablo-3-9q439x-29124654.pdf"
@@ -310,48 +402,88 @@ def check_source_registry():
 
 def main():
     out, seen = [], set()
-    errors = []
-    source_status = check_source_registry()
+    errors, source_status = [], []
     add_known_osym_notices(out)
     add_gibtu_technical_notice(out)
+
+    # The primary portal has paginated detail pages.
     for page, label in SOURCES:
         try:
-            response = SESSION.get(page, timeout=35)
+            response = SESSION.get(page, timeout=30)
             response.raise_for_status()
             soup = BeautifulSoup(response.text, "html.parser")
             links = list(collect_links(page, soup))
-            print(label, "status", response.status_code, "anchors", len(soup.find_all("a", href=True)), "discovered", len(links))
+            print(label, "HTTP", response.status_code, "detail links", len(links))
             for url, title in links:
                 if url in seen:
                     continue
                 seen.add(url)
                 try:
                     item = scrape_detail(url, title)
-                    if item["deadline"] and item["deadline"] < TODAY.isoformat():
-                        continue
-                    item["sourceCategory"] = label
-                    out.append(item)
-                    time.sleep(0.25)
+                    if not item["deadline"] or item["deadline"] >= TODAY.isoformat():
+                        item["sourceCategory"] = label
+                        out.append(item)
                 except Exception as exc:
-                    errors.append(f"{url}: {exc}")
+                    errors.append(f"{label} {url}: {str(exc)[:180]}")
         except Exception as exc:
-            errors.append(f"{page}: {exc}")
+            errors.append(f"{label}: {str(exc)[:220]}")
 
-    # Stable ordering: notices with a known upcoming deadline first.
-    out.sort(key=lambda item: (item["deadline"] or "9999-12-31", item["job"].casefold()))
+    # Independently attempt the other public portals. Some portals expose
+    # client-side pages or login-protected content; these are reported honestly.
+    for source in SOURCE_DEFS:
+        status = {"name": source["name"], "url": source["url"], "kind": source["kind"]}
+        try:
+            if source["kind"] == "ilan":
+                response = SESSION.get(source["url"], timeout=25)
+                response.raise_for_status()
+                status.update({"httpStatus": response.status_code, "reachable": True, "extraction": "detail-pages"})
+                status["discovered"] = len(seen)
+            else:
+                links, http_status = collect_generic_source(source)
+                status.update({"httpStatus": http_status, "reachable": True, "extraction": "html-links", "discovered": len(links)})
+                for url, title in links:
+                    if url in seen:
+                        continue
+                    seen.add(url)
+                    try:
+                        item = scrape_generic_detail(url, title, source["name"])
+                        if not item["deadline"] or item["deadline"] >= TODAY.isoformat():
+                            out.append(item)
+                    except Exception as exc:
+                        errors.append(f"{source['name']} {url}: {str(exc)[:160]}")
+        except Exception as exc:
+            status.update({"reachable": False, "extraction": "failed", "error": str(exc)[:220]})
+            errors.append(f"{source['name']}: {str(exc)[:220]}")
+        source_status.append(status)
+        print("SOURCE", source["name"], status.get("httpStatus"), status.get("extraction"), status.get("discovered", 0))
+
+    # Deduplicate by canonical source URL and keep currently active/undated notices.
+    unique = {}
+    for item in out:
+        key = item.get("sourceUrl") or item.get("url") or item.get("job")
+        unique[key] = item
+    out = list(unique.values())
+    archive = update_archive(out)
+    active = [x for x in out if not x.get("deadline") or x["deadline"] >= TODAY.isoformat()]
+    active.sort(key=lambda item: (item.get("deadline") or "9999-12-31", item["job"].casefold()))
     payload = {
         "updatedAt": datetime.now(timezone.utc).isoformat(),
-        "sourcePages": [page for page, _ in SOURCES],
+        "count": len(active), "jobs": active,
         "sourceRegistry": source_status,
-        "sourceCheckSummary": {"checked": len(source_status), "reachable": sum(1 for x in source_status if x.get("reachable"))},
-        "count": len(out),
-        "jobs": out,
-        "coverageNote": "Bu akış ilan.gov.tr kamu personel alım kategorisinden derlenir. Bütün kurumların tüm ilanlarını kapsadığı garanti edilmez; başvuru şartları ve başvuru adresi kurumun resmî metninden doğrulanmalıdır.",
-        "errors": errors[:20],
+        "sourceCheckSummary": {
+            "checked": len(source_status),
+            "reachable": sum(1 for x in source_status if x.get("reachable")),
+            "extracting": sum(1 for x in source_status if x.get("extraction") in ("html-links", "detail-pages")),
+            "discoveredLinks": sum(int(x.get("discovered", 0) or 0) for x in source_status),
+        },
+        "archiveCount": len(archive),
+        "archiveFile": "jobs_archive.json",
+        "coverageNote": "Kaynaklar ayrı ayrı denenir. HTML üzerinden ilan bağlantısı çıkarılamayan, oturum isteyen veya JavaScript ile yüklenen kaynaklar başarılı veri çekimi sayılmaz; kaynak durumunda açıkça gösterilir. Her ilan için resmî metin kontrol edilmelidir.",
+        "errors": errors[:60],
     }
     with open("jobs.json", "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=2)
-    print(f"Wrote {len(out)} active/undated public notice records; {len(errors)} collection errors")
+    print(f"Wrote {len(active)} active notices; archive {len(archive)}; {len(errors)} errors")
 
 
 if __name__ == "__main__":
