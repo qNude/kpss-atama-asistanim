@@ -217,11 +217,11 @@ def scrape_generic_detail(url, fallback_title, source_name):
     if len(body) < 100:
         body = clean(soup.body)
     text = (title + " " + body[:2200]).casefold()
-    kpss_match = re.search(r"KPSS\\s*(P\\s*\\d+)", body, re.I)
-    kpss_type = "KPSS " + re.sub(r"\\s+", "", kpss_match.group(1)).upper() if kpss_match else "Belirtilmemiş"
+    kpss_match = re.search(r"KPSS\s*(P\s*\d+)", body, re.I)
+    kpss_type = "KPSS " + re.sub(r"\s+", "", kpss_match.group(1)).upper() if kpss_match else "Belirtilmemiş"
     agency = clean(soup.select_one("h2, .kurum, .agency")) or source_name
     city = "İlan metninden kontrol edilmeli"
-    city_match = re.search(r"(?:görev yeri|çalışma yeri|il)\\s*[:：-]\\s*([A-ZÇĞİÖŞÜ][^.;]{2,60})", body, re.I)
+    city_match = re.search(r"(?:görev yeri|çalışma yeri|il)\s*[:：-]\s*([A-ZÇĞİÖŞÜ][^.;]{2,60})", body, re.I)
     if city_match:
         city = city_match.group(1).strip()[:80]
     return {
