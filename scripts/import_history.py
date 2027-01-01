@@ -11,18 +11,14 @@ BASE = "https://www.osym.gov.tr"
 RESULT_PAGES = [
  "kpss20221-bazi-kamu-kurum-ve-kuruluslarin-kadro-ve-pozisyonlarina-yerlestirme-sonuclarina-iliskin-sayisal-bilgiler",
  "kpss20222-bazi-kamu-kurum-ve-kuruluslarin-kadro-ve-pozisyonlarina-yerlestirme-sonuclarina-iliskin-sayisal-bilgiler",
- "kpss20223-ulastirma-ve-altyapi-bakanliginin-sozlesmeli-pozisyonlarina-yerlestirme-sonuclarina-iliskin-sayisal-bilgiler",
  "kpss20231-bazi-kamu-kurum-ve-kuruluslarin-kadro-ve-pozisyonlarina-yerlestirme-sonuclarina-iliskin-sayisal-bilgiler",
  "kpss20232-bazi-kamu-kurum-ve-kuruluslarin-kadro-ve-pozisyonlarina-yerlestirme-sonuclarina-iliskin-sayisal-bilgiler",
- "kpss20233-sanayi-ve-teknoloji-bakanliginin-sozlesmeli-personel-pozisyonlarinin-yerlestirme-sonuclarina-iliskin-sayisal-bilgiler",
- "kpss20234-milli-egitim-bakanliginin-sozlesmeli-personel-pozisyonlarina-yerlestirme-sonuclarina-iliskin-sayisal-bilgiler",
  "kpss20241-bazi-kamu-kurum-ve-kuruluslarin-kadro-ve-pozisyonlarina-yerlestirme-sonuclarina-iliskin-sayisal-bilgiler",
  "kpss20242-bazi-kamu-kurum-ve-kuruluslarin-kadro-ve-pozisyonlarina-yerlestirme-sonuclarina-iliskin-sayisal-bilgiler",
  "kpss20251-bazi-kamu-kurum-ve-kuruluslarin-kadro-ve-pozisyonlarina-yerlestirme-sonuclarina-iliskin-sayisal-bilgiler",
  "kpss20252-bazi-kamu-kurum-ve-kuruluslarin-kadro-ve-pozisyonlarina-yerlestirme-sonuclari-aciklandi",
- "kpss20261-bazi-kamu-kurum-ve-kuruluslarin-kadro-ve-pozisyonlarina-yerlestirme-sonuclarina-iliskin-sayisal-bilgiler",
- "kpss20262-bazi-kamu-kurum-ve-kuruluslarin-kadro-ve-pozisyonlarina-yerlestirme-sonuclarina-iliskin-sayisal-bilgiler",
-]
+ "kpss-20261-bazi-kamu-kurum-ve-kuruluslarinin-kadro-ve-pozisyonlarina-yerlestirme-sonuclari-aciklandi",
+ "kpss-20262-bazi-kamu-kurum-ve-kuruluslarin-kadro-ve-pozisyonlarina-yerlestirme-sonuclarina-iliskin-sayisal-bilgiler",
 LEVELS = {"LİSANS":"Lisans","LISANS":"Lisans","ÖN LİSANS":"Ön lisans","ON LISANS":"Ön lisans","ORTAÖĞRETİM":"Ortaöğretim"}
 S = requests.Session()
 S.headers.update({"User-Agent":"Mozilla/5.0 KPSSAtamaAsistani historical data importer"})
