@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T22:00:58.574511+00:00",
+  "updatedAt": "2027-01-01T22:10:33.863596+00:00",
   "sourcePages": [
     "https://www.ilan.gov.tr/ilan/kategori/44/kamu-personel-alim-ve-sinavlari?Rumeli=&currentPage=0",
     "https://www.ilan.gov.tr/ilan/kategori/44/kamu-personel-alim-ve-sinavlari?Rumeli=&currentPage=1",
@@ -19,6 +19,7 @@
       "agency": "T.C. Sağlık Bakanlığı Emirdağ Devlet Hastanesi",
       "city": "Afyonkarahisar",
       "category": "saglik",
+      "track": "kpss",
       "type": "KPSS P3",
       "cutoff": "",
       "deadline": "2027-01-07",
@@ -28,13 +29,14 @@
       "details": "KPSS-2026/3 Sağlık Bakanlığı lisans tablosundaki hemşire pozisyonu. ÖSYM tercih kodu: 303010815. Kontenjan: 1. Öğrenim düzeyi: Lisans. Puan türü: KPSS P3. Aranan nitelik kodu: 4605. 74 puanla yerleşme garantisi yoktur; taban puan bu tercih döneminde önceden bilinmez.",
       "degree": "Lisans",
       "source": "ÖSYM KPSS-2026/3 Tablo-3",
-      "checkedAt": "2027-01-01T22:00:55.787333+00:00"
+      "checkedAt": "2027-01-01T22:10:31.573301+00:00"
     },
     {
       "job": "Hemşire - 1 kontenjan · ÖSYM kodu 303010822",
       "agency": "T.C. Sağlık Bakanlığı Dinar Devlet Hastanesi",
       "city": "Afyonkarahisar",
       "category": "saglik",
+      "track": "kpss",
       "type": "KPSS P3",
       "cutoff": "",
       "deadline": "2027-01-07",
@@ -44,13 +46,14 @@
       "details": "KPSS-2026/3 Sağlık Bakanlığı lisans tablosundaki hemşire pozisyonu. ÖSYM tercih kodu: 303010822. Kontenjan: 1. Öğrenim düzeyi: Lisans. Puan türü: KPSS P3. Aranan nitelik kodu: 4605. 74 puanla yerleşme garantisi yoktur; taban puan bu tercih döneminde önceden bilinmez.",
       "degree": "Lisans",
       "source": "ÖSYM KPSS-2026/3 Tablo-3",
-      "checkedAt": "2027-01-01T22:00:55.787333+00:00"
+      "checkedAt": "2027-01-01T22:10:31.573301+00:00"
     },
     {
       "job": "Hemşire - 1 kontenjan · ÖSYM kodu 303010829",
       "agency": "T.C. Sağlık Bakanlığı Bolvadin Dr. Halil İbrahim Özsoy Devlet Hastanesi",
       "city": "Afyonkarahisar",
       "category": "saglik",
+      "track": "kpss",
       "type": "KPSS P3",
       "cutoff": "",
       "deadline": "2027-01-07",
@@ -60,13 +63,14 @@
       "details": "KPSS-2026/3 Sağlık Bakanlığı lisans tablosundaki hemşire pozisyonu. ÖSYM tercih kodu: 303010829. Kontenjan: 1. Öğrenim düzeyi: Lisans. Puan türü: KPSS P3. Aranan nitelik kodu: 4605. 74 puanla yerleşme garantisi yoktur; taban puan bu tercih döneminde önceden bilinmez.",
       "degree": "Lisans",
       "source": "ÖSYM KPSS-2026/3 Tablo-3",
-      "checkedAt": "2027-01-01T22:00:55.787333+00:00"
+      "checkedAt": "2027-01-01T22:10:31.573301+00:00"
     },
     {
       "job": "Hemşire - 1 kontenjan · ÖSYM kodu 303010836",
       "agency": "T.C. Sağlık Bakanlığı Şuhut Devlet Hastanesi",
       "city": "Afyonkarahisar",
       "category": "saglik",
+      "track": "kpss",
       "type": "KPSS P3",
       "cutoff": "",
       "deadline": "2027-01-07",
@@ -76,13 +80,14 @@
       "details": "KPSS-2026/3 Sağlık Bakanlığı lisans tablosundaki hemşire pozisyonu. ÖSYM tercih kodu: 303010836. Kontenjan: 1. Öğrenim düzeyi: Lisans. Puan türü: KPSS P3. Aranan nitelik kodu: 4605. 74 puanla yerleşme garantisi yoktur; taban puan bu tercih döneminde önceden bilinmez.",
       "degree": "Lisans",
       "source": "ÖSYM KPSS-2026/3 Tablo-3",
-      "checkedAt": "2027-01-01T22:00:55.787333+00:00"
+      "checkedAt": "2027-01-01T22:10:31.573301+00:00"
     },
     {
       "job": "Hemşire - 182 kontenjan · ÖSYM kodu 303020335",
       "agency": "T.C. Sağlık Bakanlığı Marmara Üniversitesi Pendik Eğitim ve Araştırma Hastanesi",
       "city": "İstanbul",
       "category": "saglik",
+      "track": "kpss",
       "type": "KPSS P3",
       "cutoff": "",
       "deadline": "2027-01-07",
@@ -92,13 +97,14 @@
       "details": "KPSS-2026/3 Sağlık Bakanlığı lisans tablosundaki hemşire pozisyonu. ÖSYM tercih kodu: 303020335. Kontenjan: 182. Öğrenim düzeyi: Lisans. Puan türü: KPSS P3. Aranan nitelik kodu: 4605. 74 puanla yerleşme garantisi yoktur; taban puan bu tercih döneminde önceden bilinmez.",
       "degree": "Lisans",
       "source": "ÖSYM KPSS-2026/3 Tablo-3",
-      "checkedAt": "2027-01-01T22:00:55.787333+00:00"
+      "checkedAt": "2027-01-01T22:10:31.573301+00:00"
     },
     {
       "job": "Hemşire - 2 kontenjan · ÖSYM kodu 303010843",
       "agency": "T.C. Sağlık Bakanlığı Çobanlar İlçe Devlet Hastanesi",
       "city": "Afyonkarahisar",
       "category": "saglik",
+      "track": "kpss",
       "type": "KPSS P3",
       "cutoff": "",
       "deadline": "2027-01-07",
@@ -108,13 +114,14 @@
       "details": "KPSS-2026/3 Sağlık Bakanlığı lisans tablosundaki hemşire pozisyonu. ÖSYM tercih kodu: 303010843. Kontenjan: 2. Öğrenim düzeyi: Lisans. Puan türü: KPSS P3. Aranan nitelik kodu: 4605. 74 puanla yerleşme garantisi yoktur; taban puan bu tercih döneminde önceden bilinmez.",
       "degree": "Lisans",
       "source": "ÖSYM KPSS-2026/3 Tablo-3",
-      "checkedAt": "2027-01-01T22:00:55.787333+00:00"
+      "checkedAt": "2027-01-01T22:10:31.573301+00:00"
     },
     {
       "job": "Hemşire - 22 kontenjan · ÖSYM kodu 103015330",
       "agency": "T.C. Sağlık Bakanlığı Siirt Eğitim ve Araştırma Hastanesi",
       "city": "Siirt",
       "category": "saglik",
+      "track": "kpss",
       "type": "KPSS P94",
       "cutoff": "",
       "deadline": "2027-01-07",
@@ -124,13 +131,14 @@
       "details": "KPSS-2026/3 Sağlık Bakanlığı ortaöğretim tablosundaki hemşire pozisyonu. ÖSYM tercih kodu 103015330. Kontenjan 22. Öğrenim düzeyi Ortaöğretim. Puan türü KPSS P94. Nitelik kodu 2125.",
       "degree": "Ortaöğretim",
       "source": "ÖSYM KPSS-2026/3 Tablo-1",
-      "checkedAt": "2027-01-01T22:00:55.787333+00:00"
+      "checkedAt": "2027-01-01T22:10:31.573301+00:00"
     },
     {
       "job": "Hemşire - 269 kontenjan · ÖSYM kodu 303020342",
       "agency": "T.C. Sağlık Bakanlığı Sancaktepe Şehit Prof. Dr. İlhan Varank Eğitim ve Araştırma Hastanesi",
       "city": "İstanbul",
       "category": "saglik",
+      "track": "kpss",
       "type": "KPSS P3",
       "cutoff": "",
       "deadline": "2027-01-07",
@@ -140,13 +148,14 @@
       "details": "KPSS-2026/3 Sağlık Bakanlığı lisans tablosundaki hemşire pozisyonu. ÖSYM tercih kodu: 303020342. Kontenjan: 269. Öğrenim düzeyi: Lisans. Puan türü: KPSS P3. Aranan nitelik kodu: 4605. 74 puanla yerleşme garantisi yoktur; taban puan bu tercih döneminde önceden bilinmez.",
       "degree": "Lisans",
       "source": "ÖSYM KPSS-2026/3 Tablo-3",
-      "checkedAt": "2027-01-01T22:00:55.787333+00:00"
+      "checkedAt": "2027-01-01T22:10:31.573301+00:00"
     },
     {
       "job": "Hemşire - 358 kontenjan · ÖSYM kodu 303020363",
       "agency": "T.C. Sağlık Bakanlığı Bakırköy Dr. Sadi Konuk Devlet Hastanesi",
       "city": "İstanbul",
       "category": "saglik",
+      "track": "kpss",
       "type": "KPSS P3",
       "cutoff": "",
       "deadline": "2027-01-07",
@@ -156,13 +165,14 @@
       "details": "KPSS-2026/3 Sağlık Bakanlığı lisans tablosundaki hemşire pozisyonu. ÖSYM tercih kodu: 303020363. Kontenjan: 358. Öğrenim düzeyi: Lisans. Puan türü: KPSS P3. Aranan nitelik kodu: 4605. 74 puanla yerleşme garantisi yoktur; taban puan bu tercih döneminde önceden bilinmez.",
       "degree": "Lisans",
       "source": "ÖSYM KPSS-2026/3 Tablo-3",
-      "checkedAt": "2027-01-01T22:00:55.787333+00:00"
+      "checkedAt": "2027-01-01T22:10:31.573301+00:00"
     },
     {
       "job": "Hemşire - 56 kontenjan · ÖSYM kodu 303020349",
       "agency": "T.C. Sağlık Bakanlığı İstanbul Haydarpaşa Numune Eğitim ve Araştırma Hastanesi",
       "city": "İstanbul",
       "category": "saglik",
+      "track": "kpss",
       "type": "KPSS P3",
       "cutoff": "",
       "deadline": "2027-01-07",
@@ -172,13 +182,14 @@
       "details": "KPSS-2026/3 Sağlık Bakanlığı lisans tablosundaki hemşire pozisyonu. ÖSYM tercih kodu: 303020349. Kontenjan: 56. Öğrenim düzeyi: Lisans. Puan türü: KPSS P3. Aranan nitelik kodu: 4605. 74 puanla yerleşme garantisi yoktur; taban puan bu tercih döneminde önceden bilinmez.",
       "degree": "Lisans",
       "source": "ÖSYM KPSS-2026/3 Tablo-3",
-      "checkedAt": "2027-01-01T22:00:55.787333+00:00"
+      "checkedAt": "2027-01-01T22:10:31.573301+00:00"
     },
     {
       "job": "Hemşire - 69 kontenjan · ÖSYM kodu 303020356",
       "agency": "T.C. Sağlık Bakanlığı Ümraniye Eğitim ve Araştırma Hastanesi",
       "city": "İstanbul",
       "category": "saglik",
+      "track": "kpss",
       "type": "KPSS P3",
       "cutoff": "",
       "deadline": "2027-01-07",
@@ -188,13 +199,14 @@
       "details": "KPSS-2026/3 Sağlık Bakanlığı lisans tablosundaki hemşire pozisyonu. ÖSYM tercih kodu: 303020356. Kontenjan: 69. Öğrenim düzeyi: Lisans. Puan türü: KPSS P3. Aranan nitelik kodu: 4605. 74 puanla yerleşme garantisi yoktur; taban puan bu tercih döneminde önceden bilinmez.",
       "degree": "Lisans",
       "source": "ÖSYM KPSS-2026/3 Tablo-3",
-      "checkedAt": "2027-01-01T22:00:55.787333+00:00"
+      "checkedAt": "2027-01-01T22:10:31.573301+00:00"
     },
     {
       "job": "KPSS-2026/3 Sağlık Bakanlığı genel tercih duyurusu",
       "agency": "ÖSYM / Sağlık Bakanlığı",
       "city": "Türkiye geneli",
       "category": "saglik",
+      "track": "kpss",
       "type": "KPSS P3 / P93 / P94 - öğrenim düzeyine göre",
       "cutoff": "",
       "deadline": "2027-01-07",
@@ -204,7 +216,7 @@
       "details": "KPSS-2026/3 Sağlık Bakanlığı tercih duyurusu. Bu genel duyuru, tek başına belirli bir unvana başvuru hakkı vermez; ilgili tablo ve nitelik kodu kontrol edilmelidir.",
       "degree": "",
       "source": "ÖSYM resmi duyurusu",
-      "checkedAt": "2027-01-01T22:00:55.787333+00:00"
+      "checkedAt": "2027-01-01T22:10:31.573301+00:00"
     }
   ],
   "coverageNote": "Bu akış ilan.gov.tr kamu personel alım kategorisinden derlenir. Bütün kurumların tüm ilanlarını kapsadığı garanti edilmez; başvuru şartları ve başvuru adresi kurumun resmî metninden doğrulanmalıdır.",
