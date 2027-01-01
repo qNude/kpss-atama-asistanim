@@ -20,6 +20,25 @@ def clean(el):
     return " ".join(el.stripped_strings) if el else ""
 
 
+def track_for(value):
+    t = (value or "").casefold()
+    special_terms = ("polis", "pomem", "paem", "bekçi", "bekci", "uzman erbaş", "uzman erbas", "sözleşmeli er", "sozlesmeli er", "subay", "astsubay", "jandarma", "sahil güvenlik", "infaz koruma", "ceza infaz", "itfaiye eri", "zabıta memuru", "zabita memuru")
+    return "other" if any(term in t for term in special_terms) else "kpss"
+
+
+def other_category_for(value):
+    t = (value or "").casefold()
+    if any(x in t for x in ("polis", "pomem", "paem", "bekçi", "bekci")):
+        return "guvenlik"
+    if any(x in t for x in ("uzman erbaş", "uzman erbas", "sözleşmeli er", "sozlesmeli er", "subay", "astsubay", "jandarma", "sahil güvenlik")):
+        return "askeri"
+    if any(x in t for x in ("infaz koruma", "ceza infaz")):
+        return "adalet"
+    if any(x in t for x in ("itfaiye", "zabıta", "zabita")):
+        return "belediye"
+    return "diger"
+
+
 def category_for(value):
     t = (value or "").casefold()
     if any(x in t for x in ("hemşire", "ebe", "sağlık", "doktor", "tabip", "paramedik", "laborant", "eczacı", "fizyoterap")):
@@ -130,6 +149,8 @@ def scrape_detail(url, fallback_title):
         "agency": agency,
         "city": city,
         "category": category_for(title + " " + body[:1800]),
+        "track": track_for(title + " " + body[:1800]),
+        "otherCategory": other_category_for(title + " " + body[:1800]),
         "type": kpss_type,
         "cutoff": "",
         "deadline": extract_deadline(body),
@@ -154,6 +175,7 @@ def add_known_osym_notices(out):
         "agency": "ÖSYM / Sağlık Bakanlığı",
         "city": "Türkiye geneli",
         "category": "saglik",
+        "track": "kpss",
         "type": "KPSS P3 / P93 / P94 - öğrenim düzeyine göre",
         "cutoff": "",
         "deadline": "2027-01-07",
@@ -187,6 +209,7 @@ def add_known_osym_notices(out):
             "agency": agency,
             "city": city,
             "category": "saglik",
+            "track": "kpss",
             "type": "KPSS P3",
             "cutoff": "",
             "deadline": "2027-01-07",
@@ -204,6 +227,7 @@ def add_known_osym_notices(out):
         "agency": "T.C. Sağlık Bakanlığı Siirt Eğitim ve Araştırma Hastanesi",
         "city": "Siirt",
         "category": "saglik",
+        "track": "kpss",
         "type": "KPSS P94",
         "cutoff": "",
         "deadline": "2027-01-07",
