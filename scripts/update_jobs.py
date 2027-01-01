@@ -143,16 +143,36 @@ def scrape_detail(url, fallback_title):
     }
 
 
+def add_known_osym_notices(out):
+    out.append({
+        "job": "KPSS-2026/3 Sağlık Bakanlığı sözleşmeli personel tercihleri",
+        "agency": "ÖSYM / Sağlık Bakanlığı",
+        "city": "Türkiye geneli",
+        "category": "saglik",
+        "type": "KPSS puan türü ve nitelik kodu kılavuzdan kontrol edilmeli",
+        "cutoff": "",
+        "deadline": "2027-01-07",
+        "url": "https://www.osym.gov.tr/kpss-20263-saglik-bakanliginin-sozlesmeli-personel-pozisyonlarina-yerlestirme-yapmak-icin-adaylardan-tercih-alinmasi-20261230092040714",
+        "sourceUrl": "https://www.osym.gov.tr/kpss-20263-saglik-bakanliginin-sozlesmeli-personel-pozisyonlarina-yerlestirme-yapmak-icin-adaylardan-tercih-alinmasi-20261230092040714",
+        "requirement": "Tercih koşulları ve pozisyon nitelikleri ÖSYM KPSS-2026/3 kılavuzunda kontrol edilmeli.",
+        "details": "Sağlık Bakanlığının sözleşmeli personel pozisyonları için KPSS-2026/3 tercih duyurusu. Tercihler 30.12.2026-07.01.2027 tarihleri arasında ÖSYM AİS üzerinden yapılır. Bu kayıt genel duyurudur; pozisyon/unvan ve nitelik kodları tercih kılavuzundan kontrol edilmelidir.",
+        "degree": "",
+        "source": "ÖSYM resmi duyurusu",
+        "checkedAt": datetime.now(timezone.utc).isoformat(),
+    })
+
+
 def main():
     out, seen = [], set()
     errors = []
+    add_known_osym_notices(out)
     for page, label in SOURCES:
         try:
             response = SESSION.get(page, timeout=35)
             response.raise_for_status()
             soup = BeautifulSoup(response.text, "html.parser")
             links = list(collect_links(page, soup))
-            print(f"{label}: status={response.status_code}, anchors={len(soup.find_all(\"a\", href=True))}, discovered={len(links)}")
+            print(label, "status", response.status_code, "anchors", len(soup.find_all("a", href=True)), "discovered", len(links))
             for url, title in links:
                 if url in seen:
                     continue
