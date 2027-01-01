@@ -144,21 +144,76 @@ def scrape_detail(url, fallback_title):
 
 
 def add_known_osym_notices(out):
+    notice_url = "https://www.osym.gov.tr/kpss-20263-saglik-bakanliginin-sozlesmeli-personel-pozisyonlarina-yerlestirme-yapmak-icin-adaylardan-tercih-alinmasi-20261230092040714"
+    table_lisans = "https://dokuman.osym.gov.tr/web/2026/12/tablo-3-9q439x-29124654.pdf"
+    table_lise = "https://dokuman.osym.gov.tr/web/2026/12/tablo-1-orj7s2-29124503.pdf"
+    now = datetime.now(timezone.utc).isoformat()
+
     out.append({
-        "job": "KPSS-2026/3 Sağlık Bakanlığı sözleşmeli personel tercihleri",
+        "job": "KPSS-2026/3 Sağlık Bakanlığı genel tercih duyurusu",
         "agency": "ÖSYM / Sağlık Bakanlığı",
         "city": "Türkiye geneli",
         "category": "saglik",
-        "type": "KPSS puan türü ve nitelik kodu kılavuzdan kontrol edilmeli",
+        "type": "KPSS P3 / P93 / P94 - öğrenim düzeyine göre",
         "cutoff": "",
         "deadline": "2027-01-07",
-        "url": "https://www.osym.gov.tr/kpss-20263-saglik-bakanliginin-sozlesmeli-personel-pozisyonlarina-yerlestirme-yapmak-icin-adaylardan-tercih-alinmasi-20261230092040714",
-        "sourceUrl": "https://www.osym.gov.tr/kpss-20263-saglik-bakanliginin-sozlesmeli-personel-pozisyonlarina-yerlestirme-yapmak-icin-adaylardan-tercih-alinmasi-20261230092040714",
-        "requirement": "Tercih koşulları ve pozisyon nitelikleri ÖSYM KPSS-2026/3 kılavuzunda kontrol edilmeli.",
-        "details": "Sağlık Bakanlığının sözleşmeli personel pozisyonları için KPSS-2026/3 tercih duyurusu. Tercihler 30.12.2026-07.01.2027 tarihleri arasında ÖSYM AİS üzerinden yapılır. Bu kayıt genel duyurudur; pozisyon/unvan ve nitelik kodları tercih kılavuzundan kontrol edilmelidir.",
+        "url": notice_url,
+        "sourceUrl": notice_url,
+        "requirement": "Adaylar yalnızca mezuniyet düzeyine ve nitelik kodlarına uyan pozisyonları tercih edebilir.",
+        "details": "KPSS-2026/3 Sağlık Bakanlığı tercih duyurusu. Bu genel duyuru, tek başına belirli bir unvana başvuru hakkı vermez; ilgili tablo ve nitelik kodu kontrol edilmelidir.",
         "degree": "",
         "source": "ÖSYM resmi duyurusu",
-        "checkedAt": datetime.now(timezone.utc).isoformat(),
+        "checkedAt": now,
+    })
+
+    # Individual examples copied from the official ÖSYM placement tables.
+    # These are real preference rows, not an estimate of the candidate's
+    # placement chance. All special conditions remain in the official guide.
+    lisans_rows = [
+        ("303010815", "T.C. Sağlık Bakanlığı Emirdağ Devlet Hastanesi", "Afyonkarahisar", 1),
+        ("303010822", "T.C. Sağlık Bakanlığı Dinar Devlet Hastanesi", "Afyonkarahisar", 1),
+        ("303010829", "T.C. Sağlık Bakanlığı Bolvadin Dr. Halil İbrahim Özsoy Devlet Hastanesi", "Afyonkarahisar", 1),
+        ("303010836", "T.C. Sağlık Bakanlığı Şuhut Devlet Hastanesi", "Afyonkarahisar", 1),
+        ("303010843", "T.C. Sağlık Bakanlığı Çobanlar İlçe Devlet Hastanesi", "Afyonkarahisar", 2),
+        ("303020335", "T.C. Sağlık Bakanlığı Marmara Üniversitesi Pendik Eğitim ve Araştırma Hastanesi", "İstanbul", 182),
+        ("303020342", "T.C. Sağlık Bakanlığı Sancaktepe Şehit Prof. Dr. İlhan Varank Eğitim ve Araştırma Hastanesi", "İstanbul", 269),
+        ("303020349", "T.C. Sağlık Bakanlığı İstanbul Haydarpaşa Numune Eğitim ve Araştırma Hastanesi", "İstanbul", 56),
+        ("303020356", "T.C. Sağlık Bakanlığı Ümraniye Eğitim ve Araştırma Hastanesi", "İstanbul", 69),
+        ("303020363", "T.C. Sağlık Bakanlığı Bakırköy Dr. Sadi Konuk Devlet Hastanesi", "İstanbul", 358),
+    ]
+    for code, agency, city, count in lisans_rows:
+        out.append({
+            "job": f"Hemşire - {count} kontenjan · ÖSYM kodu {code}",
+            "agency": agency,
+            "city": city,
+            "category": "saglik",
+            "type": "KPSS P3",
+            "cutoff": "",
+            "deadline": "2027-01-07",
+            "url": table_lisans,
+            "sourceUrl": table_lisans,
+            "requirement": "4605 nitelik kodu: Hemşirelik ve kılavuzda sayılan ilgili lisans programlarından mezuniyet. Tam koşulu kılavuzdan doğrula.",
+            "details": f"KPSS-2026/3 Sağlık Bakanlığı lisans tablosundaki hemşire pozisyonu. ÖSYM tercih kodu: {code}. Kontenjan: {count}. Öğrenim düzeyi: Lisans. Puan türü: KPSS P3. Aranan nitelik kodu: 4605. 74 puanla yerleşme garantisi yoktur; taban puan bu tercih döneminde önceden bilinmez.",
+            "degree": "Lisans",
+            "source": "ÖSYM KPSS-2026/3 Tablo-3",
+            "checkedAt": now,
+        })
+
+    out.append({
+        "job": "Hemşire - 22 kontenjan · ÖSYM kodu 103015330",
+        "agency": "T.C. Sağlık Bakanlığı Siirt Eğitim ve Araştırma Hastanesi",
+        "city": "Siirt",
+        "category": "saglik",
+        "type": "KPSS P94",
+        "cutoff": "",
+        "deadline": "2027-01-07",
+        "url": table_lise,
+        "sourceUrl": table_lise,
+        "requirement": "2125 nitelik kodu: ilgili hemşirelik / ebelik-hemşirelik / sağlık memurluğu ortaöğretim alan ve dalı.",
+        "details": "KPSS-2026/3 Sağlık Bakanlığı ortaöğretim tablosundaki hemşire pozisyonu. ÖSYM tercih kodu 103015330. Kontenjan 22. Öğrenim düzeyi Ortaöğretim. Puan türü KPSS P94. Nitelik kodu 2125.",
+        "degree": "Ortaöğretim",
+        "source": "ÖSYM KPSS-2026/3 Tablo-1",
+        "checkedAt": now,
     })
 
 
