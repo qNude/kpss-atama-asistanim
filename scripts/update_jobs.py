@@ -14,10 +14,10 @@ from bs4 import BeautifulSoup
 SOURCE_DEFS = [
     {"name":"İlan.gov.tr","url":"https://www.ilan.gov.tr/ilan/kategori/44/kamu-personel-alim-ve-sinavlari","kind":"ilan"},
     {"name":"SBB Kamu İlanları","url":"https://kamuilan.sbb.gov.tr/","kind":"generic"},
-    {"name":"Kariyer Kapısı","url":"https://kariyerkapisi.gov.tr/ilanlar","kind":"generic"},
+    {"name":"Kariyer Kapısı","url":"https://isealimkariyerkapisi.cbiko.gov.tr/","kind":"generic"},
     {"name":"İŞKUR Açık İş İlanları","url":"https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx","kind":"generic"},
     {"name":"ÖSYM Duyurular","url":"https://www.osym.gov.tr/TR,8797/duyurular.html","kind":"generic"},
-    {"name":"Polis Akademisi","url":"https://pa.edu.tr/duyurular","kind":"generic"},
+    {"name":"Polis Akademisi","url":"https://www.pa.edu.tr/duyurular/","kind":"generic"},
     {"name":"Jandarma Personel Temin","url":"https://personeltemin.jandarma.gov.tr/","kind":"generic"},
     {"name":"MSB Personel Temin","url":"https://personeltemin.msb.gov.tr/","kind":"generic"},
     {"name":"CTE Duyurular","url":"https://cte.adalet.gov.tr/Home/SayfaDetay/duyurular","kind":"generic"},
@@ -446,7 +446,7 @@ def main():
                 status["discovered"] = len(seen)
             else:
                 links, http_status = collect_generic_source(source)
-                status.update({"httpStatus": http_status, "reachable": True, "extraction": "html-links", "discovered": len(links)})
+                status.update({"httpStatus": http_status, "reachable": True, "extraction": "html-links" if links else "no-links", "discovered": len(links)})
                 for url, title in links[:5]:
                     if url in seen:
                         continue
@@ -479,12 +479,12 @@ def main():
         "sourceCheckSummary": {
             "checked": len(source_status),
             "reachable": sum(1 for x in source_status if x.get("reachable")),
-            "extracting": sum(1 for x in source_status if x.get("extraction") in ("html-links", "detail-pages")),
+            "extracting": sum(1 for x in source_status if int(x.get("discovered", 0) or 0) > 0),
             "discoveredLinks": sum(int(x.get("discovered", 0) or 0) for x in source_status),
         },
         "archiveCount": len(archive),
         "archiveFile": "jobs_archive.json",
-        "coverageNote": "Kaynaklar ayrı ayrı denenir. HTML üzerinden ilan bağlantısı çıkarılamayan, oturum isteyen veya JavaScript ile yüklenen kaynaklar başarılı veri çekimi sayılmaz; kaynak durumunda açıkça gösterilir. Her ilan için resmî metin kontrol edilmelidir.",
+        "coverageNote": "Kaynaklar ayrı ayrı denenir. Erişilebilirlik ilan bulunduğu anlamına gelmez; yalnızca bağlantısı çıkarılıp detay metni alınabilen kayıtlar veri havuzuna eklenir. Oturum isteyen veya JavaScript ile yüklenen kaynaklar eksik kapsam olarak gösterilir. Her ilan için resmî metin kontrol edilmelidir.",
         "errors": errors[:60],
     }
     with open("jobs.json", "w", encoding="utf-8") as f:
