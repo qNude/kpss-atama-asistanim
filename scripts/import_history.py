@@ -22,7 +22,7 @@ RESULT_PAGES = [
 LEVELS = {"LİSANS":"Lisans","LISANS":"Lisans","ÖN LİSANS":"Ön lisans","ON LISANS":"Ön lisans","ORTAÖĞRETİM":"Ortaöğretim"}
 S = requests.Session()
 S.headers.update({"User-Agent":"Mozilla/5.0 KPSSAtamaAsistani historical data importer"})
-def norm(s): return re.sub(r"\\s+"," ",str(s or "")).strip()
+def norm(s): return re.sub(r"\s+"," ",str(s or "")).strip()
 def score(s):
     try: return float(str(s).replace(".","").replace(",","."))
     except: return None
@@ -34,7 +34,7 @@ def main():
             r=S.get(page,timeout=35); r.raise_for_status()
             soup=BeautifulSoup(r.text,"html.parser")
             title=norm(soup.title.get_text(" ",strip=True) if soup.title else slug)
-            period_match=re.search(r"KPSS[- ]?(20\\d{2})[/ -](\\d+)",title+" "+slug,re.I)
+            period_match=re.search(r"KPSS[- ]?(20\d{2})[/ -](\d+)",title+" "+slug,re.I)
             period=("KPSS-"+period_match.group(1)+"/"+period_match.group(2)) if period_match else slug[:10]
             pdfs={}
             for a in soup.find_all("a",href=True):
@@ -70,7 +70,7 @@ def main():
                                     minscore,maxscore=nums[-2][1],nums[-1][1]
                                     if minscore is None or maxscore is None or not (40<=minscore<=100 and 40<=maxscore<=100): continue
                                     code=cells[0]
-                                    if not re.fullmatch(r"\\d{8,12}",code): continue
+                                    if not re.fullmatch(r"\d{8,12}",code): continue
                                     institution=cells[1] if len(cells)>1 else ""
                                     job=cells[2] if len(cells)>2 else ""
                                     # The first three numeric values after the title usually represent quota, placed, vacancy.
@@ -78,9 +78,9 @@ def main():
                                     quota=numeric_after[0] if len(numeric_after)>0 else None
                                     placed=numeric_after[1] if len(numeric_after)>1 else None
                                     vacant=numeric_after[2] if len(numeric_after)>2 else None
-                                    loc=re.search(r"/\\s*([^/]+?)\\s*/\\s*(?:MERKEZ|TAŞRA|TASRA)",institution,re.I)
+                                    loc=re.search(r"/\s*([^/]+?)\s*/\s*(?:MERKEZ|TAŞRA|TASRA)",institution,re.I)
                                     city=norm(loc.group(1)).title() if loc else ""
-                                    records.append({"period":period,"year":int(period[4:8]) if re.search(r"20\\d{2}",period) else None,
+                                    records.append({"period":period,"year":int(period[5:9]) if re.search(r"20\d{2}",period) else None,
                                       "degree":level,"scoreType":{"Lisans":"KPSS P3","Ön lisans":"KPSS P93","Ortaöğretim":"KPSS P94"}[level],
                                       "placementCode":code,"institutionLocation":institution,"city":city,"title":job,
                                       "quota":quota,"placed":placed,"vacant":vacant,"minScore":minscore,"maxScore":maxscore,
