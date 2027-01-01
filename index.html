@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10243a"><meta name="description" content="Kişisel KPSS tercih ve atama takip asistanı">
+<link rel="manifest" href="manifest.webmanifest">
+<title>KPSS Atama Asistanım</title>
+<style>
+:root{color-scheme:light;--navy:#10243a;--teal:#087e8b;--bg:#f3f6fa;--ink:#182536;--muted:#64748b;--line:#dce4ed}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:linear-gradient(135deg,#10243a,#164e63);color:white;padding:25px 18px 22px;border-radius:0 0 24px 24px}
+header small{opacity:.8}h1{font-size:24px;margin:7px 0 3px}header p{margin:0;color:#d7e7ef;font-size:14px}
+main{max-width:760px;margin:auto;padding:16px;display:grid;gap:14px}.card{background:white;border:1px solid var(--line);border-radius:17px;padding:16px;box-shadow:0 4px 14px #1b36500a}
+h2{font-size:17px;margin:0 0 13px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{display:block;color:var(--muted);font-size:12px;margin-bottom:5px}input,select,textarea{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:10px;background:white;color:var(--ink);font:inherit}
+button,.linkbtn{border:0;border-radius:11px;padding:11px 14px;background:var(--teal);color:white;font-weight:650;font:inherit;cursor:pointer;text-decoration:none;display:inline-block}
+button.secondary{background:#e8f0f5;color:var(--navy)}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.statrow{display:flex;gap:8px;flex-wrap:wrap}.stat{background:#edf5f7;border-radius:12px;padding:10px 12px;flex:1;min-width:105px}.stat b{display:block;font-size:20px;color:var(--navy)}.stat span{font-size:11px;color:var(--muted)}
+.item{border:1px solid var(--line);padding:12px;border-radius:12px;margin-top:9px}.item strong{display:block}.item small{color:var(--muted)}.tag{font-size:11px;background:#e6f4f1;color:#11665d;border-radius:20px;padding:3px 8px;display:inline-block;margin-top:5px}
+.muted{color:var(--muted);font-size:13px;line-height:1.5}.empty{color:var(--muted);font-size:14px;padding:12px 0}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:8px 18px 28px}
+@media(max-width:440px){.grid{grid-template-columns:1fr 1fr}main{padding:12px}.card{padding:14px}}
+</style>
+</head>
+<body>
+<header><small>KİŞİSEL KARİYER PANELİN</small><h1>KPSS Atama Asistanım</h1><p>Tercihlerini düzenle, ilanlarını takip et, fırsatları kaçırma.</p></header>
+<main>
+<section class="card"><h2>📊 Profilim</h2><div class="grid">
+<div><label>KPSS puan türü</label><select id="type"><option>KPSS P93</option><option>KPSS P3</option><option>KPSS P94</option></select></div>
+<div><label>Puanın</label><input id="score" type="number" step=".01" min="0" max="100" placeholder="Örn. 75,30"></div>
+<div><label>Öğrenim alanın</label><input id="field" placeholder="Örn. Makine Teknikerliği"></div>
+<div><label>Mezuniyet düzeyi</label><select id="degree"><option>Ön lisans</option><option>Lisans</option><option>Ortaöğretim</option></select></div>
+<div><label>Öncelikli şehirler</label><input id="cities" placeholder="Hatay, Gaziantep"></div>
+<div><label>Diğer nitelikler</label><input id="notes" placeholder="Ehliyet, sertifika vb."></div>
+</div><div class="actions"><button id="saveProfile">Profili kaydet</button><span id="profileMsg" class="muted" aria-live="polite"></span></div><p class="muted">Profil bilgilerin bu cihazın tarayıcısında saklanır; GitHub'a gönderilmez.</p></section>
+<section class="card"><h2>🎯 Hızlı görünüm</h2><div class="statrow"><div class="stat"><b id="scoreView">—</b><span>KPSS puanı</span></div><div class="stat"><b id="noticeCount">0</b><span>Kaydedilen ilan</span></div><div class="stat"><b id="cityCount">0</b><span>Öncelikli şehir</span></div></div></section>
+<section class="card"><h2>📌 İlan / kadro takibi</h2><div class="grid"><div><label>Kadro / unvan</label><input id="job" placeholder="Makine Teknikeri"></div><div><label>Kurum</label><input id="agency" placeholder="Kurum adı"></div><div><label>Şehir</label><input id="city" placeholder="Hatay"></div><div><label>Aranan puan türü</label><select id="jobType"><option>KPSS P93</option><option>KPSS P3</option><option>KPSS P94</option><option>Belirtilmemiş</option></select></div><div><label>Taban puan (varsa)</label><input id="cutoff" type="number" step=".01" placeholder="Boş bırakılabilir"></div><div><label>Son başvuru tarihi</label><input id="deadline" type="date"></div></div><div class="actions"><button id="addJob">İlanı kaydet</button></div><div id="jobs"></div></section>
+<section class="card"><h2>🔎 Resmî kaynaklar</h2><div class="item"><strong>ÖSYM – Duyurular ve tercihler</strong><small>Tercih kılavuzları ve merkezi yerleştirme duyuruları</small><div class="actions"><a class="linkbtn" href="https://www.osym.gov.tr/" target="_blank" rel="noopener">ÖSYM'yi aç ↗</a></div></div><div class="item"><strong>Kariyer Kapısı</strong><small>Kamu işe alım ilanları ve başvuru takibi</small><div class="actions"><a class="linkbtn" href="https://kariyerkapisi.gov.tr/" target="_blank" rel="noopener">Kariyer Kapısı'nı aç ↗</a></div></div><div class="item"><strong>Resmî Gazete</strong><small>Resmî ilan ve mevzuat duyuruları</small><div class="actions"><a class="linkbtn" href="https://www.resmigazete.gov.tr/" target="_blank" rel="noopener">Resmî Gazete'yi aç ↗</a></div></div><p class="muted">Bu ilk sürüm ilanları otomatik taramaz. İlanları resmî kaynaklardan kontrol edip buraya kaydedebilirsin. Puan uygunluğu yalnızca ön kontroldür; nitelik kodu ve kılavuz şartları ayrıca doğrulanmalıdır.</p></section>
+<section class="card"><h2>🔔 Hatırlatmalar</h2><p class="muted">Uygulama açıkken yaklaşan son başvuru tarihlerini gösterebilir. Günlük otomatik bildirim için daha sonra güvenilir bir sunucu/push servisi kurulması gerekir.</p><div class="actions"><button id="notify" class="secondary">Bildirim iznini kontrol et</button><span id="notifyMsg" class="muted" aria-live="polite"></span></div></section>
+</main><footer>KPSS Atama Asistanım · Kişisel takip aracıdır. Resmî kurum uygulaması değildir.</footer>
+<script>
+const $=id=>document.getElementById(id);let jobs=JSON.parse(localStorage.getItem('kpss_jobs')||'[]');
+function load(){let p=JSON.parse(localStorage.getItem('kpss_profile')||'{}');['type','score','field','degree','cities','notes'].forEach(k=>{if(p[k]!==undefined)$(k).value=p[k]});render()}
+function render(){$('scoreView').textContent=$('score').value||'—';$('noticeCount').textContent=jobs.length;$('cityCount').textContent=($('cities').value||'').split(',').map(x=>x.trim()).filter(Boolean).length;$('jobs').innerHTML=jobs.length?jobs.map((j,i)=>{let ok=Number($('score').value)>=Number(j.cutoff||0)&&($('type').value===j.type||j.type==='Belirtilmemiş');return '<div class="item"><strong>'+esc(j.job)+' · '+esc(j.agency)+'</strong><small>'+esc(j.city)+' · '+esc(j.type)+(j.cutoff?' · Taban '+esc(j.cutoff):'')+(j.deadline?' · Son gün '+esc(j.deadline):'')+'</small><div><span class="tag">'+(ok?'Puan türü/puan ön kontrolü olumlu':'Şartları kontrol et')+'</span> <button class="secondary" data-del="'+i+'" style="padding:5px 9px;margin-left:5px">Sil</button></div></div>'}).join(''):'<div class="empty">Henüz ilan kaydetmedin.</div>';document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{jobs.splice(+b.dataset.del,1);localStorage.setItem('kpss_jobs',JSON.stringify(jobs));render()})}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('saveProfile').onclick=()=>{let p={};['type','score','field','degree','cities','notes'].forEach(k=>p[k]=$(k).value);localStorage.setItem('kpss_profile',JSON.stringify(p));$('profileMsg').textContent='Kaydedildi.';render()};
+$('addJob').onclick=()=>{if(!$('job').value.trim())return alert('Kadro / unvan alanını doldur.');jobs.unshift({job:$('job').value,agency:$('agency').value,city:$('city').value,type:$('jobType').value,cutoff:$('cutoff').value,deadline:$('deadline').value});localStorage.setItem('kpss_jobs',JSON.stringify(jobs));['job','agency','city','cutoff','deadline'].forEach(k=>$(k).value='');render()};
+$('notify').onclick=async()=>{if(!('Notification'in window)){$('notifyMsg').textContent='Bu tarayıcı bildirimleri desteklemiyor.';return}let p=await Notification.requestPermission();$('notifyMsg').textContent=p==='granted'?'Bildirim izni verildi. Otomatik günlük ilan taraması henüz etkin değil.':'Bildirim izni verilmedi.'};
+['score','type','cities'].forEach(k=>$(k).addEventListener('input',render));load();
+if('serviceWorker'in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script></body></html>
