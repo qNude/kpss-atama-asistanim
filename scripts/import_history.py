@@ -25,8 +25,14 @@ S = requests.Session()
 S.headers.update({"User-Agent":"Mozilla/5.0 KPSSAtamaAsistani historical data importer"})
 def norm(s): return re.sub(r"\s+"," ",str(s or "")).strip()
 def score(s):
-    try: return float(str(s).replace(".","").replace(",","."))
-    except: return None
+    """Parse score cells only; integer placement codes are handled separately."""
+    raw=norm(s).replace(" ", "")
+    if not raw or not re.fullmatch(r"\d{1,3}[,.]\d{2,6}|\d{1,3}", raw):
+        return None
+    try:
+        return float(raw.replace(",", "."))
+    except ValueError:
+        return None
 def main():
     records=[]; errors=[]; sources=[]
     for slug in RESULT_PAGES:
@@ -71,21 +77,22 @@ def main():
                                     if "EN KÜÇÜK" in joined or "KADRO" in joined and "KURUM" in joined: continue
                                     # Rows contain placement code, institution/location, title,
                                     # quota/placed/vacant and minimum/maximum scores.
-                                    nums=[(i,score(c)) for i,c in enumerate(cells) if score(c) is not None]
-                                    if len(nums)<5: continue
-                                    # Last two numeric cells in official result tables are min/max scores.
-                                    minscore,maxscore=nums[-2][1],nums[-1][1]
-                                    if minscore is None or maxscore is None or not (40<=minscore<=100 and 40<=maxscore<=100): continue
                                     code=cells[0]
                                     if not re.fullmatch(r"\d{8,12}",code): continue
                                     institution=cells[1] if len(cells)>1 else ""
                                     job=cells[2] if len(cells)>2 else ""
-                                    # The first three numeric values after the title usually represent quota, placed, vacancy.
-                                    numeric_after=[v for _,v in nums[:-2]]
-                                    quota=numeric_after[0] if len(numeric_after)>0 else None
-                                    placed=numeric_after[1] if len(numeric_after)>1 else None
-                                    vacant=numeric_after[2] if len(numeric_after)>2 else None
+                                    # Ignore the placement code; parse numeric columns after title.
+                                    nums=[(i,score(c)) for i,c in enumerate(cells[3:],3) if score(c) is not None]
+                                    if len(nums)<2: continue
+                                    minscore,maxscore=nums[-2][1],nums[-1][1]
+                                    if minscore is None or maxscore is None or not (40<=minscore<=100 and 40<=maxscore<=100): continue
+                                    leading=[v for _,v in nums[:-2]]
+                                    quota=leading[0] if len(leading)>0 else None
+                                    placed=leading[1] if len(leading)>1 else None
+                                    vacant=leading[2] if len(leading)>2 else None
                                     loc=re.search(r"/\s*([^/]+?)\s*/\s*(?:MERKEZ|TAŞRA|TASRA)",institution,re.I)
+                                    if not loc:
+                                        loc=re.search(r"/\s*([^/]+?)\s*$",institution,re.I)
                                     city=norm(loc.group(1)).title() if loc else ""
                                     records.append({"period":period,"year":int(period[5:9]) if re.search(r"20\d{2}",period) else None,
                                       "degree":level,"scoreType":{"Lisans":"KPSS P3","Ön lisans":"KPSS P93","Ortaöğretim":"KPSS P94"}[level],
@@ -101,7 +108,7 @@ def main():
     unique={ (x["period"],x["degree"],x["placementCode"]):x for x in records }
     rows=list(unique.values())
     rows.sort(key=lambda x:(x["year"] or 0,x["period"],x["degree"],x["city"],x["title"]))
-    out={"schemaVersion":1,"generatedAt":datetime.now(timezone.utc).isoformat(),
+    out={"schemaVersion":2,"generatedAt":datetime.now(timezone.utc).isoformat(),
          "coverage":"ÖSYM merkezi yerleştirme sonuçlarının yayımlanmış en küçük/en büyük puan tabloları. Kurum bazlı sözleşmeli yerleştirmeler yalnızca listelenen resmi sayfalarda bulunduğu ölçüde kapsanır.",
          "recordsCount":len(rows),"periods":sorted(set(x["period"] for x in rows)),
          "qualificationNote":"Sonuç tablolarında her zaman nitelik kodu bulunmaz. Bu alan tercih kılavuzlarıyla ayrı eşleştirilmeden tam bölüm eşleşmesi varsayılmaz.",
