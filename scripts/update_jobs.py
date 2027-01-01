@@ -9,9 +9,7 @@ from bs4 import BeautifulSoup
 
 # Primary public recruitment notice portal. Listings are linked back to their
 # original notice page; the portal is not treated as the hiring authority.
-SOURCES = [
-    ("https://www.ilan.gov.tr/ilan/kategori/44/kamu-personel-alim-ve-sinavlari?Rumeli=&currentPage=1", "ilan.gov.tr - Kamu personel alım ve sınavları"),
-]
+SOURCES = [(f"https://www.ilan.gov.tr/ilan/kategori/44/kamu-personel-alim-ve-sinavlari?Rumeli=&currentPage={page}", f"ilan.gov.tr - Kamu personel alım ve sınavları (sayfa {page + 1})") for page in range(0, 10)]
 HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; KamuIlanlariAsistani/1.0; public listing index)"}
 SESSION = requests.Session()
 SESSION.headers.update(HEADERS)
