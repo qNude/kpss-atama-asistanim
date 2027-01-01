@@ -6,6 +6,7 @@ on:
   push:
     paths:
       - "scripts/update_jobs.py"
+      - "scripts/import_history.py"
       - ".github/workflows/update-jobs.yml"
 permissions:
   contents: write
