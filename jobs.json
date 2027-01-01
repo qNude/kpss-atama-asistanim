@@ -1,0 +1,36 @@
+{
+  "updatedAt": "2027-01-01T21:56:19.118223+00:00",
+  "sourcePages": [
+    "https://www.ilan.gov.tr/ilan/kategori/44/kamu-personel-alim-ve-sinavlari?Rumeli=&currentPage=0",
+    "https://www.ilan.gov.tr/ilan/kategori/44/kamu-personel-alim-ve-sinavlari?Rumeli=&currentPage=1",
+    "https://www.ilan.gov.tr/ilan/kategori/44/kamu-personel-alim-ve-sinavlari?Rumeli=&currentPage=2",
+    "https://www.ilan.gov.tr/ilan/kategori/44/kamu-personel-alim-ve-sinavlari?Rumeli=&currentPage=3",
+    "https://www.ilan.gov.tr/ilan/kategori/44/kamu-personel-alim-ve-sinavlari?Rumeli=&currentPage=4",
+    "https://www.ilan.gov.tr/ilan/kategori/44/kamu-personel-alim-ve-sinavlari?Rumeli=&currentPage=5",
+    "https://www.ilan.gov.tr/ilan/kategori/44/kamu-personel-alim-ve-sinavlari?Rumeli=&currentPage=6",
+    "https://www.ilan.gov.tr/ilan/kategori/44/kamu-personel-alim-ve-sinavlari?Rumeli=&currentPage=7",
+    "https://www.ilan.gov.tr/ilan/kategori/44/kamu-personel-alim-ve-sinavlari?Rumeli=&currentPage=8",
+    "https://www.ilan.gov.tr/ilan/kategori/44/kamu-personel-alim-ve-sinavlari?Rumeli=&currentPage=9"
+  ],
+  "count": 1,
+  "jobs": [
+    {
+      "job": "KPSS-2026/3 Sağlık Bakanlığı sözleşmeli personel tercihleri",
+      "agency": "ÖSYM / Sağlık Bakanlığı",
+      "city": "Türkiye geneli",
+      "category": "saglik",
+      "type": "KPSS puan türü ve nitelik kodu kılavuzdan kontrol edilmeli",
+      "cutoff": "",
+      "deadline": "2027-01-07",
+      "url": "https://www.osym.gov.tr/kpss-20263-saglik-bakanliginin-sozlesmeli-personel-pozisyonlarina-yerlestirme-yapmak-icin-adaylardan-tercih-alinmasi-20261230092040714",
+      "sourceUrl": "https://www.osym.gov.tr/kpss-20263-saglik-bakanliginin-sozlesmeli-personel-pozisyonlarina-yerlestirme-yapmak-icin-adaylardan-tercih-alinmasi-20261230092040714",
+      "requirement": "Tercih koşulları ve pozisyon nitelikleri ÖSYM KPSS-2026/3 kılavuzunda kontrol edilmeli.",
+      "details": "Sağlık Bakanlığının sözleşmeli personel pozisyonları için KPSS-2026/3 tercih duyurusu. Tercihler 30.12.2026-07.01.2027 tarihleri arasında ÖSYM AİS üzerinden yapılır. Bu kayıt genel duyurudur; pozisyon/unvan ve nitelik kodları tercih kılavuzundan kontrol edilmelidir.",
+      "degree": "",
+      "source": "ÖSYM resmi duyurusu",
+      "checkedAt": "2027-01-01T21:56:16.656768+00:00"
+    }
+  ],
+  "coverageNote": "Bu akış ilan.gov.tr kamu personel alım kategorisinden derlenir. Bütün kurumların tüm ilanlarını kapsadığı garanti edilmez; başvuru şartları ve başvuru adresi kurumun resmî metninden doğrulanmalıdır.",
+  "errors": []
+}
