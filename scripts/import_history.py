@@ -19,6 +19,7 @@ RESULT_PAGES = [
  "kpss20252-bazi-kamu-kurum-ve-kuruluslarin-kadro-ve-pozisyonlarina-yerlestirme-sonuclari-aciklandi",
  "kpss-20261-bazi-kamu-kurum-ve-kuruluslarinin-kadro-ve-pozisyonlarina-yerlestirme-sonuclari-aciklandi",
  "kpss-20262-bazi-kamu-kurum-ve-kuruluslarin-kadro-ve-pozisyonlarina-yerlestirme-sonuclarina-iliskin-sayisal-bilgiler",
+]
 LEVELS = {"LİSANS":"Lisans","LISANS":"Lisans","ÖN LİSANS":"Ön lisans","ON LISANS":"Ön lisans","ORTAÖĞRETİM":"Ortaöğretim"}
 S = requests.Session()
 S.headers.update({"User-Agent":"Mozilla/5.0 KPSSAtamaAsistani historical data importer"})
@@ -34,8 +35,14 @@ def main():
             r=S.get(page,timeout=35); r.raise_for_status()
             soup=BeautifulSoup(r.text,"html.parser")
             title=norm(soup.title.get_text(" ",strip=True) if soup.title else slug)
-            period_match=re.search(r"KPSS[- ]?(20\d{2})[/ -](\d+)",title+" "+slug,re.I)
-            period=("KPSS-"+period_match.group(1)+"/"+period_match.group(2)) if period_match else slug[:10]
+            period_match=re.search(r"KPSS[- ]?(20\\d{2})[/ -](\\d+)",title+" "+slug,re.I)
+            compact_match=re.search(r"kpss[- ]?(20\\d{2})/?([1-9])",slug,re.I)
+            if period_match:
+                period="KPSS-"+period_match.group(1)+"/"+period_match.group(2)
+            elif compact_match:
+                period="KPSS-"+compact_match.group(1)+"/"+compact_match.group(2)
+            else:
+                period=slug[:10]
             pdfs={}
             for a in soup.find_all("a",href=True):
                 href=urljoin(page,a["href"]); label=norm(a.get_text(" ",strip=True)).upper()
