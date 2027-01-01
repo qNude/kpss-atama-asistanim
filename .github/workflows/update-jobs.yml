@@ -21,17 +21,19 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install scraper dependencies
-        run: pip install requests beautifulsoup4
+        run: pip install requests beautifulsoup4 pdfplumber
+      - name: Import five-year ÖSYM placement history
+        run: python scripts/import_history.py
       - name: Collect public listings
         run: python scripts/update_jobs.py
       - name: Commit refreshed feed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f jobs.json
-          if git diff --cached --quiet -- jobs.json; then
+          git add -f jobs.json history.json
+          if git diff --cached --quiet -- jobs.json history.json; then
             echo "No listing changes"
             exit 0
           fi
-          git commit -m "Refresh public job listings"
+          git commit -m "Refresh public listings and placement history"
           git push
