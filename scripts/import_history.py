@@ -35,8 +35,8 @@ def main():
             r=S.get(page,timeout=35); r.raise_for_status()
             soup=BeautifulSoup(r.text,"html.parser")
             title=norm(soup.title.get_text(" ",strip=True) if soup.title else slug)
-            period_match=re.search(r"KPSS[- ]?(20\\d{2})[/ -](\\d+)",title+" "+slug,re.I)
-            compact_match=re.search(r"kpss[- ]?(20\\d{2})/?([1-9])",slug,re.I)
+            period_match=re.search(r"KPSS[- ]?(20\d{2})[/ -](\d+)",title+" "+slug,re.I)
+            compact_match=re.search(r"kpss[- ]?(20\d{2})/?([1-9])",slug,re.I)
             if period_match:
                 period="KPSS-"+period_match.group(1)+"/"+period_match.group(2)
             elif compact_match:
